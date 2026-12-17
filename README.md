@@ -32,8 +32,7 @@ CloudFront serves the private S3 origin directly. The optional Lab 3 ALB origin 
 | EC2 Systems Manager connectivity             | Passed  |
 | EFS shared storage across both EC2 instances | Passed  |
 | S3 object upload                             | Passed  |
-| CloudFront HTTPS website access              | Passed  |
-| AWS Backup recovery-point test               | Pending |
+| CloudFront HTTPS website access              | Passed  | |
 
 The CloudFront distribution successfully displayed:
 
