@@ -1,0 +1,9 @@
+# Lab 4 — Design questions 5.A
+
+1. **Log files read often for a week, sometimes for a month, then rarely, but retained for 7 years:** Keep new logs in S3 Standard initially. Transition to Standard-IA after about 30 days, then to Glacier Flexible Retrieval after the access period ends (for example, 90 days), and to Glacier Deep Archive for long-term retention (for example, after 180 days). Expire only after 7 years. Confirm minimum storage durations, retrieval times, and compliance requirements before applying the exact schedule.
+
+2. **Ten EC2 instances across three AZs need the same runtime-editable configuration files:** Use Amazon EFS mounted by all instances. It provides shared, regional NFS storage across AZs. For configuration that should be centrally managed and versioned rather than edited as ordinary files, consider Systems Manager Parameter Store or AppConfig instead.
+
+3. **Mobile app uploads videos directly to S3 without passing through application servers:** The backend authenticates the user and generates a short-lived presigned S3 PUT URL (or presigned POST) restricted to a specific object key, content type, and size where applicable. The mobile app uploads directly to S3 using HTTPS. Keep the bucket private and validate uploaded objects after arrival.
+
+4. **Why versioning plus S3 Object Lock helps against ransomware:** Versioning preserves earlier object versions if an attacker overwrites or deletes objects. Object Lock can prevent protected versions from being deleted or altered for a configured retention period (governance or compliance mode). Together they provide a recovery layer against destructive changes, provided retention, permissions, and account security are configured correctly. Object Lock is not enabled by this Terraform project because it must be planned when creating a bucket and can complicate cleanup; it can be added as a separate exercise.
